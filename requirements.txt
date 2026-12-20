@@ -1,8 +1,0 @@
-ultralytics
-scikit-learn
-pandas
-numpy
-joblib
-streamlit
-pillow
-opencv-python-headless
