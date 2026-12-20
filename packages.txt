@@ -1,0 +1,2 @@
+echo libgl1
+echo libglib2.0-0
