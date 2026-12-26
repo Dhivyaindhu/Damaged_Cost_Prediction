@@ -6,7 +6,7 @@ MODEL_DIR = ROOT / "models"
 
 # MUST match the class order in your YOLO dataset's data.yaml
 # (this is the CarDD order; change it if your dataset differs)
-CLASSES = ["dent", "scratch", "crack", "glass_shatter", "lamp_broken", "tire_flat"]
+CLASSES = ['dent', 'scratch', 'crack', 'shattered_glass', 'broken_lamp', 'flat_tire']
 
 # vehicle segment -> repair price multiplier (used only for the synthetic cost data)
 SEGMENTS = {"hatchback": 1.0, "sedan": 1.3, "suv": 1.6, "luxury": 2.8}
