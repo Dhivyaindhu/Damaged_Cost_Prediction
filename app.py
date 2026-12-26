@@ -16,11 +16,27 @@ def get_models():
     return load_models()
 
 
+# ---- 1. Are the model files in the deployed repo? Say exactly what is missing.
 if not (YOLO_WEIGHTS.exists() and REGRESSOR_PATH.exists()):
     st.error("Model files not found. Train both models first (see README).")
+    models_dir = YOLO_WEIGHTS.parent
+    st.write("YOLO weights:", f"`{YOLO_WEIGHTS.name}`", "→ found" if YOLO_WEIGHTS.exists() else "→ **MISSING**")
+    st.write("Cost regressor:", f"`{REGRESSOR_PATH.name}`", "→ found" if REGRESSOR_PATH.exists() else "→ **MISSING**")
+    if models_dir.exists():
+        st.write("Files currently in `models/`:", sorted(p.name for p in models_dir.glob("*")) or "(empty)")
+    else:
+        st.write("The `models/` folder does not exist in the deployed repo.")
+    st.info("Both files must be pushed to GitHub inside the `models/` folder, next to `app.py`.")
     st.stop()
 
-yolo, bundle, metrics = get_models()
+# ---- 2. Load them; show the real error instead of a redacted one
+try:
+    yolo, bundle, metrics = get_models()
+except Exception as e:
+    st.error("The model files were found but could not be loaded.")
+    st.exception(e)
+    st.stop()
+
 tab_predict, tab_history, tab_about = st.tabs(["Predict", "History", "About model"])
 
 with tab_predict:
@@ -37,7 +53,7 @@ with tab_predict:
         with st.spinner("Detecting damage..."):
             annotated, cls, boxes, confs = detect(yolo, img, conf)
         with right:
-            st.image(annotated, caption="Detected damage", use_container_width=True)
+            st.image(annotated, caption="Detected damage")
 
         if not cls:
             st.warning("No damage detected. Try a clearer photo or lower the confidence threshold.")
@@ -54,7 +70,10 @@ with tab_predict:
 
 with tab_history:
     hist = db.history()
-    st.dataframe(hist, use_container_width=True) if len(hist) else st.info("No predictions yet.")
+    if len(hist):
+        st.dataframe(hist)
+    else:
+        st.info("No predictions yet.")
 
 with tab_about:
     st.json(metrics)
