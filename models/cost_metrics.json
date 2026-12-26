@@ -1,0 +1,18 @@
+{
+  "model": "gradient_boosting",
+  "cv_mae": {
+    "ridge": 7454.925613263981,
+    "random_forest": 4182.567289610186,
+    "gradient_boosting": 2988.5865589129194,
+    "hist_gb_monotonic": 4012.649929401512
+  },
+  "synthetic_test": {
+    "mae": 2951.616506558601,
+    "rmse": 4585.829851242729,
+    "r2": 0.9770613103986833,
+    "mape_pct": 7.9656750631116005,
+    "n": 1000,
+    "range_coverage_pct": 74.6
+  },
+  "mae": 2951.616506558601
+}
