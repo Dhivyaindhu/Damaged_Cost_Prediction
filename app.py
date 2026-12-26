@@ -1,7 +1,6 @@
 import pandas as pd
 import streamlit as st
 from PIL import Image
-from huggingface_hub import hf_hub_download
 
 from src import db
 from src.config import CLASSES, SEGMENTS, REGRESSOR_PATH, YOLO_WEIGHTS
